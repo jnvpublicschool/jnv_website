@@ -40,7 +40,7 @@ export function TopUtilityBar({ onOpenEnquiry }) {
           <button
             type="button"
             onClick={onOpenEnquiry}
-            className="inline-flex items-center gap-1 font-medium text-[var(--color-accent)] hover:text-white transition-colors cursor-pointer"
+            className="hidden md:inline-flex items-center gap-1 font-medium text-[var(--color-accent)] hover:text-white transition-colors cursor-pointer"
           >
             <span>Admission Enquiry</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

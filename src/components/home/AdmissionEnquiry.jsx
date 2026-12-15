@@ -105,7 +105,7 @@ export function AdmissionEnquiry({ isModalOpen, onOpenModal, onCloseModal }) {
   };
 
   const inputClass =
-    'w-full min-h-[44px] px-3.5 py-2.5 rounded-[var(--radius-sm)] border border-[var(--color-border-strong)] bg-white text-sm text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-primary)]';
+    'w-full min-h-[38px] sm:min-h-[44px] px-3 sm:px-3.5 py-1.5 sm:py-2.5 rounded-[var(--radius-sm)] border border-[var(--color-border-strong)] bg-white text-sm text-[var(--color-text-primary)] focus:outline-none focus:border-[var(--color-primary)]';
 
   return (
     <>
@@ -154,7 +154,7 @@ export function AdmissionEnquiry({ isModalOpen, onOpenModal, onCloseModal }) {
             </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} noValidate className="space-y-4">
+          <form onSubmit={handleSubmit} noValidate className="space-y-2.5 sm:space-y-4">
             <FormField
               id="parentName"
               label="Parent / Guardian Name"
@@ -171,18 +171,36 @@ export function AdmissionEnquiry({ isModalOpen, onOpenModal, onCloseModal }) {
               />
             </FormField>
 
-            <FormField id="studentName" label="Student Name" required error={errors.studentName}>
-              <input
-                id="studentName"
-                type="text"
-                value={form.studentName}
-                onChange={(e) => setForm({ ...form, studentName: e.target.value })}
-                className={inputClass}
-                placeholder="Enter student name"
-              />
-            </FormField>
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
+              <FormField id="studentName" label="Student Name" required error={errors.studentName}>
+                <input
+                  id="studentName"
+                  type="text"
+                  value={form.studentName}
+                  onChange={(e) => setForm({ ...form, studentName: e.target.value })}
+                  className={inputClass}
+                  placeholder="Student name"
+                />
+              </FormField>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <FormField
+                id="classInterested"
+                label="Class"
+                required
+                error={errors.classInterested}
+              >
+                <input
+                  id="classInterested"
+                  type="text"
+                  value={form.classInterested}
+                  onChange={(e) => setForm({ ...form, classInterested: e.target.value })}
+                  className={inputClass}
+                  placeholder="e.g. Class 6"
+                />
+              </FormField>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5 sm:gap-4">
               <FormField
                 id="mobile"
                 label="Mobile Number"
@@ -198,11 +216,11 @@ export function AdmissionEnquiry({ isModalOpen, onOpenModal, onCloseModal }) {
                   value={form.mobile}
                   onChange={(e) => setForm({ ...form, mobile: e.target.value })}
                   className={inputClass}
-                  placeholder="99XXXXXXXX"
+                  placeholder="10-digit mobile"
                 />
               </FormField>
 
-              <FormField id="email" label="Email Address (Optional)" error={errors.email}>
+              <FormField id="email" label="Email (Optional)" error={errors.email}>
                 <input
                   id="email"
                   type="email"
@@ -214,40 +232,24 @@ export function AdmissionEnquiry({ isModalOpen, onOpenModal, onCloseModal }) {
               </FormField>
             </div>
 
-            <FormField
-              id="classInterested"
-              label="Class Interested In"
-              required
-              error={errors.classInterested}
-            >
-              <input
-                id="classInterested"
-                type="text"
-                value={form.classInterested}
-                onChange={(e) => setForm({ ...form, classInterested: e.target.value })}
-                className={inputClass}
-                placeholder="e.g. Class 6"
-              />
-            </FormField>
-
             <FormField id="message" label="Message (Optional)">
               <textarea
                 id="message"
-                rows={3}
+                rows={2}
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
-                className={inputClass}
+                className={`${inputClass} sm:min-h-[82px]`}
                 placeholder="Any questions regarding admissions..."
               />
             </FormField>
 
             <div>
-              <label className="flex items-start gap-2.5 text-xs sm:text-sm text-[var(--color-text-secondary)] cursor-pointer">
+              <label className="flex items-start gap-2 text-[11px] sm:text-sm leading-snug text-[var(--color-text-secondary)] cursor-pointer">
                 <input
                   type="checkbox"
                   checked={form.consent}
                   onChange={(e) => setForm({ ...form, consent: e.target.checked })}
-                  className="mt-1 w-4 h-4 accent-[var(--color-primary)]"
+                  className="mt-0.5 sm:mt-1 w-4 h-4 shrink-0 accent-[var(--color-primary)]"
                 />
                 <span>
                   I consent to {SCHOOL_INFO.brandName}, {SCHOOL_INFO.location} contacting me
@@ -264,18 +266,28 @@ export function AdmissionEnquiry({ isModalOpen, onOpenModal, onCloseModal }) {
             {status === 'error' && (
               <div
                 role="alert"
-                className="flex items-start gap-2.5 p-3.5 rounded-[var(--radius-sm)] bg-[var(--color-error-soft)] text-[var(--color-error)] text-xs sm:text-sm"
+                className="flex items-start gap-2.5 p-3 rounded-[var(--radius-sm)] bg-[var(--color-error-soft)] text-[var(--color-error)] text-xs sm:text-sm"
               >
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
                 <span>{serverError}</span>
               </div>
             )}
 
-            <div className="pt-2 flex justify-end gap-3">
-              <Button variant="ghost" onClick={handleClose} disabled={status === 'loading'}>
+            <div className="pt-1 sm:pt-2 flex justify-end gap-2.5 sm:gap-3">
+              <Button
+                variant="ghost"
+                onClick={handleClose}
+                disabled={status === 'loading'}
+                className="min-h-[38px] sm:min-h-[var(--button-height)]"
+              >
                 Cancel
               </Button>
-              <Button type="submit" variant="primary" disabled={status === 'loading'}>
+              <Button
+                type="submit"
+                variant="primary"
+                disabled={status === 'loading'}
+                className="min-h-[38px] sm:min-h-[var(--button-height)]"
+              >
                 {status === 'loading' ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />

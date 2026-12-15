@@ -30,7 +30,7 @@ export function Modal({ isOpen, onClose, title, children, maxWidth = 'max-w-xl' 
     <AnimatePresence>
       {isOpen && (
         <div
-          className="fixed inset-0 z-[var(--z-modal)] flex items-center justify-center p-4 sm:p-6"
+          className="fixed inset-0 z-[var(--z-modal)] flex items-center justify-center p-3 sm:p-6"
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-title"
@@ -48,10 +48,10 @@ export function Modal({ isOpen, onClose, title, children, maxWidth = 'max-w-xl' 
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: shouldReduceMotion ? 0.01 : 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className={`relative w-full ${maxWidth} max-h-[90dvh] overflow-y-auto bg-[var(--color-surface)] rounded-[var(--radius-lg)] shadow-[var(--shadow-lg)] border border-[var(--color-border)] p-6 sm:p-8`}
+            className={`relative w-full ${maxWidth} max-h-[82dvh] sm:max-h-[90dvh] overflow-y-auto bg-[var(--color-surface)] rounded-[var(--radius-lg)] shadow-[var(--shadow-lg)] border border-[var(--color-border)] p-4 sm:p-8`}
           >
-            <div className="flex items-start justify-between gap-4 pb-4 border-b border-[var(--color-border)]">
-              <h3 id="modal-title" className="text-xl sm:text-2xl font-bold text-[var(--color-primary)]">
+            <div className="flex items-center justify-between gap-3 pb-2.5 sm:pb-4 border-b border-[var(--color-border)]">
+              <h3 id="modal-title" className="text-lg sm:text-2xl font-bold text-[var(--color-primary)]">
                 {title}
               </h3>
               <button
@@ -59,12 +59,12 @@ export function Modal({ isOpen, onClose, title, children, maxWidth = 'max-w-xl' 
                 type="button"
                 onClick={onClose}
                 aria-label="Close modal"
-                className="touch-target inline-flex items-center justify-center rounded-[var(--radius-sm)] text-[var(--color-text-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--color-bg-tertiary)] transition-colors cursor-pointer"
+                className="inline-flex items-center justify-center w-9 h-9 sm:w-11 sm:h-11 rounded-[var(--radius-sm)] text-[var(--color-text-muted)] hover:text-[var(--color-primary)] hover:bg-[var(--color-bg-tertiary)] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="pt-5">{children}</div>
+            <div className="pt-3 sm:pt-5">{children}</div>
           </motion.div>
         </div>
       )}
