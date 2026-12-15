@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { X, ChevronDown } from 'lucide-react';
 import { MAIN_NAVIGATION } from '../../data/navigation';
 import { SCHOOL_INFO } from '../../data/schoolInfo';
@@ -83,26 +84,26 @@ export function MobileMenu({ isOpen, onClose, onOpenEnquiry }) {
                     {isExpanded && (
                       <div className="pl-4 pb-2 space-y-1">
                         {item.children.map((sub) => (
-                          <a
+                          <Link
                             key={sub.label}
-                            href={sub.href}
+                            to={sub.href}
                             onClick={onClose}
                             className="block touch-target px-3 py-2.5 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)]"
                           >
                             {sub.label}
-                          </a>
+                          </Link>
                         ))}
                       </div>
                     )}
                   </>
                 ) : (
-                  <a
-                    href={item.href}
+                  <Link
+                    to={item.href}
                     onClick={onClose}
                     className="touch-target flex items-center px-3 py-3 text-[15px] font-medium text-[var(--color-text-primary)]"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 )}
               </div>
             );

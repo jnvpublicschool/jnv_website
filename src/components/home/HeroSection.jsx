@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Button } from '../common/Button';
 import { ResponsiveContainer } from '../common/ResponsiveContainer';
 import { useAdaptiveMotion } from '../../hooks/useAdaptiveMotion';
+import { assetUrl } from '../../utils/assetUrl';
 
 const HERO_SLIDES = [
   {
@@ -106,7 +107,7 @@ export function HeroSection({ onOpenEnquiry }) {
         <AnimatePresence mode="sync">
           <motion.img
             key={activeSlide.src}
-            src={activeSlide.src}
+            src={assetUrl(activeSlide.src)}
             alt={activeSlide.alt}
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
             animate={{ opacity: 1 }}

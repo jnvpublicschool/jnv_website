@@ -2,6 +2,7 @@ import { ResponsiveContainer } from '../common/ResponsiveContainer';
 import { SectionHeading } from '../common/SectionHeading';
 import { AdaptiveMotion } from '../common/AdaptiveMotion';
 import { SCHOOL_INFO } from '../../data/schoolInfo';
+import { assetUrl } from '../../utils/assetUrl';
 
 export function AboutIntroduction() {
   const details = [
@@ -56,7 +57,7 @@ export function AboutIntroduction() {
           <AdaptiveMotion delay={0.1} className="lg:col-span-6">
             <div className="rounded-[var(--radius-lg)] overflow-hidden border border-[var(--color-border)] shadow-[var(--shadow-md)] aspect-[4/3]">
               <img
-                src="/images/hero-6.png"
+                src={assetUrl('/images/hero-6.png')}
                 alt="Students at J.N.V. Public School, Charthari"
                 loading="lazy"
                 style={{ width: '100%', height: '100%' }}

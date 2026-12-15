@@ -1,6 +1,7 @@
 import { ResponsiveContainer } from '../common/ResponsiveContainer';
 import { SectionHeading } from '../common/SectionHeading';
 import { AdaptiveMotion } from '../common/AdaptiveMotion';
+import { assetUrl } from '../../utils/assetUrl';
 
 export function ExperientialLearning() {
   return (
@@ -28,7 +29,7 @@ export function ExperientialLearning() {
           <AdaptiveMotion delay={0.08} className="lg:col-span-6">
             <div className="rounded-[var(--radius-lg)] overflow-hidden border border-[var(--color-border)] shadow-[var(--shadow-md)] aspect-[16/10]">
               <img
-                src="/images/hero-3.png"
+                src={assetUrl('/images/hero-3.png')}
                 alt="J.N.V. Public School bus fleet for student transport and excursions"
                 loading="lazy"
                 style={{ width: '100%', height: '100%' }}

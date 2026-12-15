@@ -1,4 +1,5 @@
 import { forwardRef } from 'react';
+import { Link } from 'react-router-dom';
 
 const VARIANTS = {
   primary:
@@ -32,6 +33,13 @@ export const Button = forwardRef(function Button(
   const combined = `${baseClasses} ${variantClasses} ${className}`;
 
   if (href) {
+    if (href.startsWith('/')) {
+      return (
+        <Link ref={ref} to={href} className={combined} {...props}>
+          {children}
+        </Link>
+      );
+    }
     return (
       <a ref={ref} href={href} className={combined} {...props}>
         {children}

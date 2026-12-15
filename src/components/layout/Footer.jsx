@@ -1,6 +1,8 @@
+import { Link } from 'react-router-dom';
 import { MapPin, Phone, Mail } from 'lucide-react';
 import { SCHOOL_INFO } from '../../data/schoolInfo';
 import { FOOTER_QUICK_LINKS, FOOTER_PARENT_RESOURCES } from '../../data/navigation';
+import { assetUrl } from '../../utils/assetUrl';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -13,7 +15,7 @@ export function Footer() {
           <div>
             <div className="flex items-center gap-3 mb-4">
               <img
-                src="/images/logo.jpeg"
+                src={assetUrl('/images/logo.jpeg')}
                 alt={`${SCHOOL_INFO.brandName} Logo`}
                 className="w-11 h-11 rounded-[var(--radius-sm)] object-cover shrink-0 border border-white/20 bg-white"
               />
@@ -42,12 +44,12 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm">
               {FOOTER_QUICK_LINKS.map((link) => (
                 <li key={link.label}>
-                  <a
-                    href={link.href}
+                  <Link
+                    to={link.href}
                     className="text-slate-300 hover:text-[var(--color-accent)] transition-colors"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -61,12 +63,12 @@ export function Footer() {
             <ul className="space-y-2.5 text-sm">
               {FOOTER_PARENT_RESOURCES.map((link) => (
                 <li key={link.label}>
-                  <a
-                    href={link.href}
+                  <Link
+                    to={link.href}
                     className="text-slate-300 hover:text-[var(--color-accent)] transition-colors"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

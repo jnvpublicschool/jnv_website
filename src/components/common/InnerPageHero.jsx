@@ -3,6 +3,7 @@ import { ChevronRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { ResponsiveContainer } from './ResponsiveContainer';
 import { useAdaptiveMotion } from '../../hooks/useAdaptiveMotion';
+import { assetUrl } from '../../utils/assetUrl';
 
 export function InnerPageHero({
   breadcrumbLabel,
@@ -22,7 +23,7 @@ export function InnerPageHero({
     >
       <div className="absolute inset-0" aria-hidden="true">
         <img
-          src={imageSrc}
+          src={assetUrl(imageSrc)}
           alt={imageAlt}
           style={{ width: '100%', height: '100%' }}
           className="w-full h-full object-cover object-center"
