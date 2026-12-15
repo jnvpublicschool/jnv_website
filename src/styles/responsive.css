@@ -1,0 +1,22 @@
+.container-jnv {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
+
+.section-jnv {
+  padding-block: var(--section-spacing);
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--grid-gap);
+}
+
+.touch-target {
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+}
+

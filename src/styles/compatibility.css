@@ -1,0 +1,26 @@
+/* Targeted cross-browser & OS compatibility adjustments */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Modern viewport height with safe fallback */
+.hero-min-height {
+  min-height: 540px;
+  min-height: 78svh;
+}
+
+@media (min-width: 1024px) {
+  .hero-min-height {
+    min-height: 640px;
+    min-height: 82svh;
+  }
+}
+
+/* Prevent hover-stuck states on touch devices */
+@media (hover: none) {
+  .hover-lift:hover {
+    transform: none;
+  }
+}
+
