@@ -1,11 +1,11 @@
-import { SCHOOL_INFO } from '../data/schoolInfo';
-import { NEWS_AND_EVENTS } from '../data/events';
-import { GALLERY_ITEMS } from '../data/gallery';
+import { SCHOOL_INFO } from '../data/schoolInfo.js';
+import { NEWS_AND_EVENTS } from '../data/events.js';
+import { GALLERY_ITEMS } from '../data/gallery.js';
 import {
   SCHOOL_ENTITY_IDS,
   SITE_URL,
   toAbsoluteSiteUrl,
-} from './seoConfig';
+} from './seoConfig.js';
 
 /** Builds the canonical School / EducationalOrganization entity node from verified data. */
 export function buildSchoolEntity() {
