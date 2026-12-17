@@ -6,6 +6,7 @@ import { Navigation } from './Navigation';
 import { MobileMenu } from './MobileMenu';
 import { Button } from '../common/Button';
 import { assetUrl } from '../../utils/assetUrl';
+import { trackEvent } from '../../utils/analytics';
 
 export function Header({ onOpenEnquiry }) {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -32,8 +33,11 @@ export function Header({ onOpenEnquiry }) {
         <div className="container-jnv h-[var(--nav-height)] flex items-center justify-between gap-4">
           <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
             <img
-              src={assetUrl('/images/logo.jpeg')}
+              src={assetUrl('/images/jnv-public-school-charthari-logo.jpeg')}
               alt={`${SCHOOL_INFO.brandName} Logo`}
+              width={48}
+              height={48}
+              decoding="sync"
               style={{ width: 'var(--logo-size)', height: 'var(--logo-size)' }}
               className="rounded-[var(--radius-sm)] object-cover shrink-0 border border-[var(--color-border)] bg-white"
             />
@@ -52,7 +56,10 @@ export function Header({ onOpenEnquiry }) {
           <div className="flex items-center gap-3 shrink-0">
             <Button
               variant="primary"
-              onClick={onOpenEnquiry}
+              onClick={() => {
+                trackEvent('admission_enquiry_open', { source: 'header' });
+                onOpenEnquiry();
+              }}
               className="hidden md:inline-flex"
             >
               Admission Enquiry

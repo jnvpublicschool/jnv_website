@@ -18,6 +18,13 @@ export const SCHOOL_INFO = {
     secondaryPhone: '9918600944',
     email: 'jnvpublicschoolcharthari@gmail.com',
     address: 'JNV PS Charthari, Bansi, Siddharthnagar - 272152',
+    streetAddress: 'JNV PS Charthari',
+    locality: 'Charthari, Bansi',
+    district: 'Siddharthnagar',
+    postalCode: '272152',
+    countryCode: 'IN',
+    mapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=JNV+Public+School+Charthari+Bansi+Siddharthnagar+272152',
     socialLinks: [],
   },
 };

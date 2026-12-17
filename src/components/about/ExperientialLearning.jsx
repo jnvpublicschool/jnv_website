@@ -29,9 +29,12 @@ export function ExperientialLearning() {
           <AdaptiveMotion delay={0.08} className="lg:col-span-6">
             <div className="rounded-[var(--radius-lg)] overflow-hidden border border-[var(--color-border)] shadow-[var(--shadow-md)] aspect-[16/10]">
               <img
-                src={assetUrl('/images/hero-3.png')}
-                alt="J.N.V. Public School bus fleet for student transport and excursions"
+                src={assetUrl('/images/jnv-public-school-bus-fleet.png')}
+                alt="J.N.V. Public School, Charthari bus fleet for student transport and excursions"
+                width={1671}
+                height={941}
                 loading="lazy"
+                decoding="async"
                 style={{ width: '100%', height: '100%' }}
                 className="w-full h-full object-cover"
               />

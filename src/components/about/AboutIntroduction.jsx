@@ -57,9 +57,12 @@ export function AboutIntroduction() {
           <AdaptiveMotion delay={0.1} className="lg:col-span-6">
             <div className="rounded-[var(--radius-lg)] overflow-hidden border border-[var(--color-border)] shadow-[var(--shadow-md)] aspect-[4/3]">
               <img
-                src={assetUrl('/images/hero-6.png')}
-                alt="Students at J.N.V. Public School, Charthari"
+                src={assetUrl('/images/jnv-public-school-classroom.png')}
+                alt="Students learning in a classroom at J.N.V. Public School, Charthari"
+                width={1672}
+                height={941}
                 loading="lazy"
+                decoding="async"
                 style={{ width: '100%', height: '100%' }}
                 className="w-full h-full object-cover"
               />

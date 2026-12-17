@@ -11,7 +11,7 @@ export function InnerPageHero({
   title,
   supportingTitle,
   description,
-  imageSrc = '/images/hero-5.png',
+  imageSrc = '/images/jnv-public-school-charthari-courtyard.png',
   imageAlt = 'J.N.V. Public School, Charthari campus',
 }) {
   const { shouldReduceMotion, transition } = useAdaptiveMotion();
@@ -25,6 +25,11 @@ export function InnerPageHero({
         <img
           src={assetUrl(imageSrc)}
           alt={imageAlt}
+          width={1672}
+          height={941}
+          loading="eager"
+          decoding="sync"
+          fetchPriority="high"
           style={{ width: '100%', height: '100%' }}
           className="w-full h-full object-cover object-center"
         />

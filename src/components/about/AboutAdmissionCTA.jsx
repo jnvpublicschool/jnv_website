@@ -20,7 +20,7 @@ export function AboutAdmissionCTA({ onOpenEnquiry }) {
             <span>Enquire About Admissions</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Button>
-          <Button variant="outline-inverse" href="/#contact">
+          <Button variant="outline-inverse" href="/contact-us">
             <span>Contact Our School</span>
           </Button>
         </div>

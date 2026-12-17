@@ -6,6 +6,7 @@ import { Button } from '../common/Button';
 import { Modal } from '../common/Modal';
 import { FormField } from '../common/FormField';
 import { SCHOOL_INFO } from '../../data/schoolInfo';
+import { trackEvent } from '../../utils/analytics';
 
 const INITIAL_FORM = {
   parentName: '',
@@ -87,6 +88,9 @@ export function AdmissionEnquiry({ isModalOpen, onOpenModal, onCloseModal }) {
       }
 
       setStatus('success');
+      trackEvent('admission_enquiry_submit', {
+        class_interested: form.classInterested.trim(),
+      });
       setForm(INITIAL_FORM);
     } catch (err) {
       setStatus('error');
@@ -123,11 +127,17 @@ export function AdmissionEnquiry({ isModalOpen, onOpenModal, onCloseModal }) {
           />
 
           <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-            <Button variant="accent" onClick={onOpenModal}>
+            <Button
+              variant="accent"
+              onClick={() => {
+                trackEvent('admission_enquiry_open', { source: 'admissions_cta' });
+                onOpenModal();
+              }}
+            >
               <span>Enquire About Admissions</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Button>
-            <Button variant="outline-inverse" href="#contact">
+            <Button variant="outline-inverse" href="/contact-us">
               <span>Contact Our School</span>
             </Button>
           </div>

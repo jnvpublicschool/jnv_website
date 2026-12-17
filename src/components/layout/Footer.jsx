@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Mail } from 'lucide-react';
+import { MapPin, Phone, Mail, ExternalLink } from 'lucide-react';
 import { SCHOOL_INFO } from '../../data/schoolInfo';
 import { FOOTER_QUICK_LINKS, FOOTER_PARENT_RESOURCES } from '../../data/navigation';
 import { assetUrl } from '../../utils/assetUrl';
+import { trackEvent } from '../../utils/analytics';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -15,8 +16,12 @@ export function Footer() {
           <div>
             <div className="flex items-center gap-3 mb-4">
               <img
-                src={assetUrl('/images/logo.jpeg')}
+                src={assetUrl('/images/jnv-public-school-charthari-logo.jpeg')}
                 alt={`${SCHOOL_INFO.brandName} Logo`}
+                width={44}
+                height={44}
+                loading="lazy"
+                decoding="async"
                 className="w-11 h-11 rounded-[var(--radius-sm)] object-cover shrink-0 border border-white/20 bg-white"
               />
               <div>
@@ -82,13 +87,26 @@ export function Footer() {
             <ul className="space-y-3 text-sm text-slate-300">
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[var(--color-accent)] shrink-0 mt-0.5" aria-hidden="true" />
-                <span>{SCHOOL_INFO.contact.address}</span>
+                <div>
+                  <span>{SCHOOL_INFO.contact.address}</span>
+                  <a
+                    href={SCHOOL_INFO.contact.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackEvent('directions_click', { location: 'footer' })}
+                    className="mt-1 inline-flex items-center gap-1 text-xs text-[var(--color-accent)] hover:underline"
+                  >
+                    <span>Get Directions</span>
+                    <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                  </a>
+                </div>
               </li>
               <li className="flex items-start gap-2.5">
                 <Phone className="w-4 h-4 text-[var(--color-accent)] shrink-0 mt-0.5" aria-hidden="true" />
                 <div className="flex flex-col gap-0.5">
                   <a
                     href={`tel:${SCHOOL_INFO.contact.phone}`}
+                    onClick={() => trackEvent('phone_click', { location: 'footer' })}
                     className="hover:text-[var(--color-accent)] transition-colors"
                   >
                     {SCHOOL_INFO.contact.phone}
@@ -96,6 +114,7 @@ export function Footer() {
                   {SCHOOL_INFO.contact.secondaryPhone && (
                     <a
                       href={`tel:${SCHOOL_INFO.contact.secondaryPhone}`}
+                      onClick={() => trackEvent('phone_click', { location: 'footer_secondary' })}
                       className="hover:text-[var(--color-accent)] transition-colors"
                     >
                       {SCHOOL_INFO.contact.secondaryPhone}
@@ -107,6 +126,7 @@ export function Footer() {
                 <Mail className="w-4 h-4 text-[var(--color-accent)] shrink-0" aria-hidden="true" />
                 <a
                   href={`mailto:${SCHOOL_INFO.contact.email}`}
+                  onClick={() => trackEvent('email_click', { location: 'footer' })}
                   className="hover:text-[var(--color-accent)] transition-colors break-all"
                 >
                   {SCHOOL_INFO.contact.email}

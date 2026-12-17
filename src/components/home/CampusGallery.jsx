@@ -4,6 +4,7 @@ import { ResponsiveContainer } from '../common/ResponsiveContainer';
 import { SectionHeading } from '../common/SectionHeading';
 import { EmptyState } from '../common/EmptyState';
 import { GALLERY_CATEGORIES, GALLERY_ITEMS } from '../../data/gallery';
+import { assetUrl } from '../../utils/assetUrl';
 
 export function CampusGallery() {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -55,7 +56,13 @@ export function CampusGallery() {
                   key={item.id}
                   className="break-inside-avoid rounded-[var(--radius-md)] overflow-hidden border border-[var(--color-border)]"
                 >
-                  <img src={item.src} alt={item.caption} loading="lazy" className="w-full h-auto" />
+                  <img
+                    src={assetUrl(item.src)}
+                    alt={item.caption}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-auto"
+                  />
                   {item.caption && (
                     <figcaption className="p-3 text-xs text-[var(--color-text-secondary)]">
                       {item.caption}

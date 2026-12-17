@@ -1,6 +1,7 @@
 import { MapPin, Hash, Phone, Mail, ArrowRight } from 'lucide-react';
 import { SCHOOL_INFO } from '../../data/schoolInfo';
 import { LanguageSwitcher } from '../common/LanguageSwitcher';
+import { trackEvent } from '../../utils/analytics';
 
 export function TopUtilityBar({ onOpenEnquiry }) {
   return (
@@ -18,6 +19,7 @@ export function TopUtilityBar({ onOpenEnquiry }) {
           {SCHOOL_INFO.contact.phone && (
             <a
               href={`tel:${SCHOOL_INFO.contact.phone}`}
+              onClick={() => trackEvent('phone_click', { location: 'top_utility_bar' })}
               className="hidden md:inline-flex items-center gap-1.5 hover:text-white transition-colors"
             >
               <Phone className="w-3.5 h-3.5 text-[var(--color-accent)]" aria-hidden="true" />
@@ -27,6 +29,7 @@ export function TopUtilityBar({ onOpenEnquiry }) {
           {SCHOOL_INFO.contact.email && (
             <a
               href={`mailto:${SCHOOL_INFO.contact.email}`}
+              onClick={() => trackEvent('email_click', { location: 'top_utility_bar' })}
               className="hidden lg:inline-flex items-center gap-1.5 hover:text-white transition-colors"
             >
               <Mail className="w-3.5 h-3.5 text-[var(--color-accent)]" aria-hidden="true" />
@@ -39,7 +42,10 @@ export function TopUtilityBar({ onOpenEnquiry }) {
           <LanguageSwitcher compact />
           <button
             type="button"
-            onClick={onOpenEnquiry}
+            onClick={() => {
+              trackEvent('admission_enquiry_open', { source: 'top_utility_bar' });
+              onOpenEnquiry();
+            }}
             className="hidden md:inline-flex items-center gap-1 font-medium text-[var(--color-accent)] hover:text-white transition-colors cursor-pointer"
           >
             <span>Admission Enquiry</span>

@@ -8,17 +8,21 @@ import { assetUrl } from '../../utils/assetUrl';
 
 const HERO_SLIDES = [
   {
-    src: '/images/hero-1.webp',
-    alt: 'J.N.V. Public School campus assembly and students',
-    eyebrow: 'Nurturing Young Minds Since 2011',
+    src: '/images/jnv-public-school-charthari-assembly.webp',
+    alt: 'Morning school assembly and students at J.N.V. Public School, Charthari',
+    width: 1672,
+    height: 941,
+    eyebrow: 'J.N.V. Public School, Charthari • Since 2011',
     titleLine1: 'Rooted in Values.',
     titleLine2: 'Growing Towards Tomorrow.',
     description:
       'At J.N.V. Public School, we believe education is more than acquiring knowledge. It is about nurturing curiosity, building character and creating meaningful opportunities for every child.',
   },
   {
-    src: '/images/hero-2.png',
-    alt: 'Indian School Assembly with Tricolor Flags at J.N.V. Public School',
+    src: '/images/jnv-public-school-tricolor-assembly.png',
+    alt: 'Indian school assembly with tricolor flags at J.N.V. Public School, Charthari',
+    width: 1672,
+    height: 941,
     eyebrow: 'Pride, Discipline & Unity',
     titleLine1: 'Inspiring Patriotism.',
     titleLine2: 'Building Responsible Citizens.',
@@ -26,8 +30,10 @@ const HERO_SLIDES = [
       'Morning assemblies and national celebrations cultivate respect, unity and a strong sense of civic responsibility among our students.',
   },
   {
-    src: '/images/hero-3.png',
-    alt: 'J.N.V. Public School Bus Fleet',
+    src: '/images/jnv-public-school-bus-fleet.png',
+    alt: 'J.N.V. Public School bus fleet for student transport in Charthari',
+    width: 1671,
+    height: 941,
     eyebrow: 'Student Welfare Initiative',
     titleLine1: 'Safe School Transport.',
     titleLine2: '10 Months Fee Only.',
@@ -35,8 +41,10 @@ const HERO_SLIDES = [
       'Dedicated school van facilities with transportation fees charged for only ten months of the year to support every family.',
   },
   {
-    src: '/images/hero-4.png',
-    alt: 'School Assembly Flag Salute at J.N.V. Public School',
+    src: '/images/jnv-public-school-flag-salute.png',
+    alt: 'Students participating in morning assembly flag salute at J.N.V. Public School',
+    width: 1672,
+    height: 941,
     eyebrow: 'Character & Leadership',
     titleLine1: 'Discipline in Action.',
     titleLine2: 'Confidence for Life.',
@@ -44,8 +52,10 @@ const HERO_SLIDES = [
       'Guided by the heritage of Pandit Janardan Nath Tripathi, we nurture integrity, respect and purposeful learning every day.',
   },
   {
-    src: '/images/hero-5.png',
-    alt: 'Sunny School Courtyard Life at J.N.V. Public School',
+    src: '/images/jnv-public-school-charthari-courtyard.png',
+    alt: 'Sunny school courtyard life at J.N.V. Public School, Charthari',
+    width: 1672,
+    height: 941,
     eyebrow: 'Campus Life at Charthari',
     titleLine1: 'A Welcoming Space.',
     titleLine2: 'Where Curiosity Thrives.',
@@ -53,8 +63,10 @@ const HERO_SLIDES = [
       'An environment that cares—combining joyful learning, free emergency medical support on campus and annual educational excursions.',
   },
   {
-    src: '/images/hero-6.png',
-    alt: 'Vibrant Classroom Group Portrait at J.N.V. Public School',
+    src: '/images/jnv-public-school-classroom.png',
+    alt: 'Classroom group portrait of students at J.N.V. Public School, Charthari',
+    width: 1672,
+    height: 941,
     eyebrow: 'Education & Social Welfare',
     titleLine1: 'Every Child Matters.',
     titleLine2: 'Every Future Counts.',
@@ -62,8 +74,10 @@ const HERO_SLIDES = [
       'With a one-time admission fee and ten-month school fees, we keep quality education accessible and supportive for families.',
   },
   {
-    src: '/images/hero-7.png',
-    alt: 'J.N.V. Public School campus view',
+    src: '/images/jnv-public-school-charthari-campus.png',
+    alt: 'Campus view of J.N.V. Public School, Charthari, Siddharthnagar',
+    width: 1774,
+    height: 887,
     eyebrow: 'Established 3 June 2011',
     titleLine1: 'A Legacy of Knowledge.',
     titleLine2: 'A Commitment to Care.',
@@ -109,6 +123,10 @@ export function HeroSection({ onOpenEnquiry }) {
             key={activeSlide.src}
             src={assetUrl(activeSlide.src)}
             alt={activeSlide.alt}
+            width={activeSlide.width}
+            height={activeSlide.height}
+            loading="eager"
+            decoding={currentSlide === 0 ? 'sync' : 'async'}
             initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

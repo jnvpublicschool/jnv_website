@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { MainLayout } from '../components/layout/MainLayout';
 import { InnerPageHero } from '../components/common/InnerPageHero';
 import { AboutIntroduction } from '../components/about/AboutIntroduction';
@@ -16,17 +16,6 @@ import { AdmissionEnquiry } from '../components/home/AdmissionEnquiry';
 export function About() {
   const [enquiryOpen, setEnquiryOpen] = useState(false);
 
-  useEffect(() => {
-    document.title = 'About Us | J.N.V. Public School, Charthari';
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute(
-        'content',
-        'Discover the history, institutional heritage, educational philosophy, leadership and student welfare initiatives of J.N.V. Public School, Charthari, established in 2011.'
-      );
-    }
-  }, []);
-
   return (
     <MainLayout onOpenEnquiry={() => setEnquiryOpen(true)}>
       <InnerPageHero
@@ -35,7 +24,7 @@ export function About() {
         title="About J.N.V. Public School"
         supportingTitle="A Legacy of Knowledge. A Future of Possibilities."
         description="Rooted in knowledge, values and a commitment to social welfare, J.N.V. Public School continues its educational journey with a vision of creating meaningful opportunities for every child."
-        imageSrc="/images/hero-5.png"
+        imageSrc="/images/jnv-public-school-charthari-courtyard.png"
         imageAlt="J.N.V. Public School, Charthari campus courtyard"
       />
       <AboutIntroduction />
