@@ -81,8 +81,8 @@ export function CampusGallery({ showHeading = true }) {
           })}
         </div>
 
-        {/* Curated Editorial Masonry Grid */}
-        <div className="mt-8 columns-1 sm:columns-2 lg:columns-3 gap-[var(--grid-gap)] space-y-[var(--grid-gap)]">
+        {/* Curated Editorial Masonry Grid (2 columns on mobile, 3 on desktop) */}
+        <div className="mt-8 columns-2 lg:columns-3 gap-3 sm:gap-[var(--grid-gap)] space-y-3 sm:space-y-[var(--grid-gap)]">
           {filtered.map((item, idx) => (
             <figure
               key={item.id}

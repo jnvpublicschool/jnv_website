@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { MapPin, Phone, Mail } from 'lucide-react';
 import { SCHOOL_INFO } from '../../data/schoolInfo';
 import { FOOTER_QUICK_LINKS, FOOTER_PARENT_RESOURCES } from '../../data/navigation';
@@ -12,19 +13,19 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/15">
           {/* Column 01 — School Identity */}
           <div>
-            <div className="flex items-center gap-3 mb-4">
+            <Link to="/" className="flex items-center gap-3 mb-4 group">
               <img
                 src="/images/logo.jpeg"
                 alt={`${SCHOOL_INFO.brandName} Logo`}
                 className="w-11 h-11 rounded-[var(--radius-sm)] object-cover shrink-0 border border-white/20 bg-white"
               />
               <div>
-                <p className="text-lg font-bold text-white leading-tight">
+                <p className="text-lg font-bold text-white leading-tight group-hover:text-[var(--color-accent)] transition-colors">
                   {SCHOOL_INFO.brandName}
                 </p>
                 <p className="text-xs text-slate-300">{SCHOOL_INFO.location}</p>
               </div>
-            </div>
+            </Link>
             <p className="text-sm text-slate-300 leading-relaxed mb-4">
               {SCHOOL_INFO.fullName}
             </p>
