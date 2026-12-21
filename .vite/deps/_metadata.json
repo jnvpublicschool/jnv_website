@@ -1,0 +1,46 @@
+{
+  "hash": "3cc77f74",
+  "configHash": "9e2a1585",
+  "lockfileHash": "e8344533",
+  "browserHash": "c2fc08a6",
+  "optimized": {
+    "react": {
+      "src": "../../node_modules/react/index.js",
+      "file": "react.js",
+      "fileHash": "e6583c8f",
+      "needsInterop": true
+    },
+    "react-dom/client": {
+      "src": "../../node_modules/react-dom/client.js",
+      "file": "react-dom_client.js",
+      "fileHash": "c74a6404",
+      "needsInterop": true
+    },
+    "react-router-dom": {
+      "src": "../../node_modules/react-router-dom/dist/index.mjs",
+      "file": "react-router-dom.js",
+      "fileHash": "8f9bb99a",
+      "needsInterop": false
+    },
+    "lucide-react": {
+      "src": "../../node_modules/lucide-react/dist/esm/lucide-react.js",
+      "file": "lucide-react.js",
+      "fileHash": "6c577bda",
+      "needsInterop": false
+    },
+    "framer-motion": {
+      "src": "../../node_modules/framer-motion/dist/es/index.mjs",
+      "file": "framer-motion.js",
+      "fileHash": "288a6189",
+      "needsInterop": false
+    }
+  },
+  "chunks": {
+    "chunk-LA3B2X7X": {
+      "file": "chunk-LA3B2X7X.js"
+    },
+    "chunk-I3UF5RKR": {
+      "file": "chunk-I3UF5RKR.js"
+    }
+  }
+}

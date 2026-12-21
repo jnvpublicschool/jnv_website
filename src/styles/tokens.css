@@ -1,0 +1,112 @@
+/*
+ * J.N.V. Public School, Charthari — Global Design Tokens
+ * Provisional institutional palette (until official logo colour approval):
+ * Primary: Deep Institutional Navy (#102A43)
+ * Secondary: Heritage Maroon (#7A1C24)
+ * Accent: Academic Gold (#C59B27)
+ */
+
+:root {
+  /* Typography */
+  --font-sans: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+
+  /* Brand Colours (Provisional) */
+  --color-primary: #102a43;
+  --color-primary-hover: #0a1c2e;
+  --color-primary-active: #061320;
+  --color-primary-soft: #eef2f6;
+
+  --color-secondary: #7a1c24;
+  --color-secondary-hover: #5e141b;
+  --color-secondary-soft: #fdf2f3;
+
+  --color-accent: #c59b27;
+  --color-accent-hover: #a8821b;
+  --color-accent-soft: #fbf7eb;
+
+  /* Backgrounds & Surfaces */
+  --color-bg-primary: #ffffff;
+  --color-bg-secondary: #f8fafc;
+  --color-bg-tertiary: #f1f5f9;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #ffffff;
+
+  /* Text */
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #334155;
+  --color-text-muted: #64748b;
+  --color-text-inverse: #ffffff;
+
+  /* Borders */
+  --color-border: #e2e8f0;
+  --color-border-strong: #cbd5e1;
+
+  /* Semantic States */
+  --color-success: #15803d;
+  --color-success-soft: #dcfce7;
+  --color-error: #b91c1c;
+  --color-error-soft: #fee2e2;
+  --color-warning: #b45309;
+  --color-warning-soft: #fef3c7;
+
+  /* Layout & Spacing — Fluid Scaling (390px to 1920px+) */
+  --container-max-width: 1440px;
+  --container-padding: clamp(16px, 4.17vw, 80px);
+  --section-spacing: clamp(40px, 6.25vw, 120px);
+  --grid-gap: clamp(12px, 1.67vw, 32px);
+
+  /* Fluid Typography */
+  --heading-hero: clamp(2rem, 4.17vw, 5rem);
+  --heading-section: clamp(1.625rem, 2.92vw, 3.5rem);
+  --heading-sub: clamp(1.125rem, 1.8vw, 2rem);
+  --body-font-size: clamp(1rem, 0.94vw, 1.125rem);
+  --font-button: clamp(0.875rem, 0.84vw, 1rem);
+  --font-nav: clamp(0.8125rem, 0.84vw, 1rem);
+  --caption-font-size: clamp(0.75rem, 0.85vw, 0.875rem);
+
+  /* Interactive & Component Tokens */
+  --nav-height: clamp(60px, 4.5vw, 84px);
+  --utility-bar-height: clamp(34px, 2.2vw, 42px);
+  --logo-size: clamp(36px, 2.5vw, 48px);
+  --button-height: clamp(44px, 2.92vw, 56px);
+  --button-padding-x: clamp(16px, 1.67vw, 32px);
+  --touch-target: 44px;
+  --icon-size: clamp(18px, 1.46vw, 28px);
+  --icon-size-sm: clamp(14px, 1vw, 18px);
+  --icon-size-md: clamp(18px, 1.25vw, 24px);
+  --icon-size-lg: clamp(20px, 1.5vw, 28px);
+  --card-padding: clamp(14px, 1.67vw, 32px);
+
+  /* Radii */
+  --radius-sm: clamp(6px, 0.45vw, 8px);
+  --radius-md: clamp(8px, 0.65vw, 12px);
+  --radius-lg: clamp(12px, 0.83vw, 16px);
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+
+  /* Z-index Hierarchy */
+  --z-base: 1;
+  --z-sticky: 30;
+  --z-header: 40;
+  --z-dropdown: 50;
+  --z-drawer: 60;
+  --z-modal: 70;
+  --z-inspector: 90;
+
+  /* Transitions */
+  --transition-fast: 180ms;
+  --transition-normal: 280ms;
+  --transition-slow: 600ms;
+  --transition-easing: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Safe Area Insets */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
