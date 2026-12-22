@@ -76,6 +76,10 @@ export function Contact() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
       });
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error('Server returned an unexpected response. Please try again later.');
+      }
       const data = await res.json();
       if (!res.ok || !data.ok) {
         throw new Error(data.error || 'Unable to send message right now.');
