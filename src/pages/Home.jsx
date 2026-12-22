@@ -7,6 +7,7 @@ import { InstitutionalHighlights } from '../components/home/InstitutionalHighlig
 import { HeritageSection } from '../components/home/HeritageSection';
 import { WelfareInitiatives } from '../components/home/WelfareInitiatives';
 import { ManagerMessage } from '../components/home/ManagerMessage';
+import { FacultyPreview } from '../components/home/FacultyPreview';
 import { AcademicsSection } from '../components/home/AcademicsSection';
 import { ExcursionSection } from '../components/home/ExcursionSection';
 import { FacilitiesSection } from '../components/home/FacilitiesSection';
@@ -26,16 +27,17 @@ export function Home() {
       <HeritageSection />
       <WelfareInitiatives />
       <ManagerMessage />
-      <AcademicsSection />
-      <ExcursionSection />
-      <FacilitiesSection />
-      <CampusGallery />
-      <NewsAndEvents />
+      <FacultyPreview />
       <AdmissionEnquiry
         isModalOpen={enquiryOpen}
         onOpenModal={() => setEnquiryOpen(true)}
         onCloseModal={() => setEnquiryOpen(false)}
       />
+      <AcademicsSection />
+      <ExcursionSection />
+      <FacilitiesSection />
+      <NewsAndEvents />
+      <CampusGallery preview />
     </MainLayout>
   );
 }

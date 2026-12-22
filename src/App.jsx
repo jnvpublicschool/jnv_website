@@ -8,6 +8,8 @@ import { Facilities } from './pages/Facilities';
 import { SchoolLife } from './pages/SchoolLife';
 import { Gallery } from './pages/Gallery';
 import { Contact } from './pages/Contact';
+import { Faculty } from './pages/Faculty';
+import { FacultyProfile } from './pages/FacultyProfile';
 
 function ScrollHandler() {
   const { pathname, hash } = useLocation();
@@ -38,6 +40,8 @@ export function App() {
         <Route path="/facilities" element={<Facilities />} />
         <Route path="/school-life" element={<SchoolLife />} />
         <Route path="/gallery" element={<Gallery />} />
+        <Route path="/faculty" element={<Faculty />} />
+        <Route path="/faculty/:slug" element={<FacultyProfile />} />
         <Route path="/contact-us" element={<Contact />} />
         <Route path="*" element={<Home />} />
       </Routes>

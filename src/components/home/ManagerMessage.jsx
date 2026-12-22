@@ -6,11 +6,12 @@ import { SCHOOL_INFO } from '../../data/schoolInfo';
 
 export function ManagerMessage() {
   return (
-    <section id="manager-message" className="section-jnv bg-[var(--color-bg-secondary)]">
+    <section id="manager-message" className="py-10 sm:py-14 lg:py-20 bg-[var(--color-bg-secondary)]">
       <ResponsiveContainer>
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <AdaptiveMotion className="lg:col-span-5">
-            <div className="aspect-[4/5] max-w-md mx-auto lg:mx-0 rounded-[var(--radius-lg)] overflow-hidden border border-[var(--color-border)] shadow-[var(--shadow-md)] bg-[var(--color-primary-soft)]">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 items-center">
+          {/* Portrait (~38% on desktop) */}
+          <AdaptiveMotion className="md:col-span-5 lg:col-span-4">
+            <div className="aspect-[4/5] max-w-[240px] sm:max-w-[280px] md:max-w-full mx-auto rounded-[var(--radius-lg)] overflow-hidden border border-[var(--color-border)] shadow-[var(--shadow-sm)] bg-[var(--color-primary-soft)]">
               <img
                 src="/images/leadership/jnv-public-school-management.jpg"
                 alt={`${SCHOOL_INFO.managerName} — ${SCHOOL_INFO.managerDesignation}`}
@@ -21,23 +22,52 @@ export function ManagerMessage() {
             </div>
           </AdaptiveMotion>
 
-          <AdaptiveMotion delay={0.1} className="lg:col-span-7">
+          {/* Message (~62% on desktop) */}
+          <AdaptiveMotion delay={0.08} className="md:col-span-7 lg:col-span-8">
             <SectionHeading label="LEADERSHIP" title="A Message from Our Manager" />
 
-            <div className="mt-8 relative pl-6 sm:pl-8 border-l-4 border-[var(--color-accent)]">
+            <div className="mt-5 sm:mt-6 relative pl-4 sm:pl-6 border-l-4 border-[var(--color-accent)] space-y-5">
               <Quote
-                className="w-8 h-8 text-[var(--color-accent)]/60 mb-3"
+                className="w-6 h-6 sm:w-8 sm:h-8 text-[var(--color-accent)]"
                 aria-hidden="true"
               />
-              <p className="text-base sm:text-lg text-[var(--color-text-secondary)] leading-relaxed italic">
-                Official message from {SCHOOL_INFO.managerName} ({SCHOOL_INFO.managerDesignation})
-                is pending approval for publication.
-              </p>
-              <div className="mt-6">
-                <p className="text-lg font-bold text-[var(--color-primary)]">
+
+              {/* English Message */}
+              <div className="space-y-3 text-sm sm:text-base lg:text-lg text-[var(--color-text-primary)] leading-relaxed">
+                <p>
+                  “For us, education is not only about academic success; it is about nurturing
+                  character, confidence, curiosity, and values that prepare every child for life.
+                </p>
+                <p>
+                  We are committed to helping each student learn, grow, and move forward with
+                  purpose.”
+                </p>
+              </div>
+
+              {/* Subtle Divider */}
+              <div className="w-16 h-[1px] bg-[var(--color-border-strong)]" aria-hidden="true" />
+
+              {/* Hindi Message */}
+              <div
+                lang="hi"
+                className="space-y-2.5 text-sm sm:text-base lg:text-lg text-[var(--color-text-secondary)] leading-relaxed"
+              >
+                <p>
+                  “हमारे लिए शिक्षा केवल अंकों तक सीमित नहीं है, बल्कि यह हर बच्चे के चरित्र,
+                  आत्मविश्वास, जिज्ञासा और मूल्यों को विकसित करने की यात्रा है।
+                </p>
+                <p>
+                  हम चाहते हैं कि हर विद्यार्थी सीखे, बढ़े और अपने जीवन में उद्देश्य के साथ आगे
+                  बढ़े।”
+                </p>
+              </div>
+
+              {/* Attribution */}
+              <div className="pt-2">
+                <p className="text-base sm:text-lg font-bold text-[var(--color-primary)]">
                   {SCHOOL_INFO.managerName}
                 </p>
-                <p className="text-sm text-[var(--color-text-muted)]">
+                <p className="text-xs sm:text-sm font-medium text-[var(--color-secondary)]">
                   {SCHOOL_INFO.managerDesignation}
                 </p>
               </div>
@@ -48,4 +78,3 @@ export function ManagerMessage() {
     </section>
   );
 }
-
