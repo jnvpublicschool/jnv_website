@@ -8,7 +8,7 @@ const FEATURED_SLUGS = [
   'nityanand-dwivedi',
   'anjani-kumar',
   'mohammad-anas',
-  'priyanka-shukla',
+  'prinshika-shukla',
 ];
 
 export function FacultyPreview() {

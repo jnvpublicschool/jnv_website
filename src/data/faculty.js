@@ -31,7 +31,7 @@ export const FACULTY_MEMBERS = [
   {
     slug: 'nityanand-dwivedi',
     name: 'Nityanand Dwivedi',
-    role: 'Vice Principal, Head Teacher, Head of Science Faculty',
+    role: 'Vice Principal, Lead Teacher, Subject Head – Science',
     qualification: 'B.Sc., M.A.',
     expertise: 'Science, Social Science',
     phone: '9918460088',
@@ -42,7 +42,7 @@ export const FACULTY_MEMBERS = [
   {
     slug: 'anjani-kumar',
     name: 'Anjani Kumar',
-    role: 'Head Teacher, Head of English Faculty',
+    role: 'Lead Teacher, Subject Head – English',
     qualification: 'B.Sc., PGDCA, MBA, B.Ed.',
     section: 'academic-leadership',
     image: '/images/faculty/anjani-kumar.webp',
@@ -51,7 +51,7 @@ export const FACULTY_MEMBERS = [
   {
     slug: 'mohammad-anas',
     name: 'Mohammad Anas',
-    role: 'Head of Math Faculty',
+    role: 'Subject Head – Mathematics',
     qualification: 'B.Sc., D.El.Ed., CTET',
     section: 'academic-leadership',
     image: '/images/faculty/mohammad-anas.webp',
@@ -60,27 +60,27 @@ export const FACULTY_MEMBERS = [
   {
     slug: 'shishupal-yadav',
     name: 'Shishupal Yadav',
-    role: 'Teacher – SST, Hindi, Faculty Head Hindi',
+    role: 'Teacher – SST, Hindi, Subject Head – Hindi',
     qualification: 'B.Sc.',
     expertise: 'SST, Hindi',
     section: 'academic-leadership',
     image: '/images/faculty/vishnupal-yadav.webp',
   },
-  // 6. Priyanka Shukla
+  // 6. Prinshika Shukla
   {
-    slug: 'priyanka-shukla',
-    name: 'Priyanka Shukla',
-    role: 'Head Teacher – SST',
+    slug: 'prinshika-shukla',
+    name: 'Prinshika Shukla',
+    role: 'Lead Teacher – SST',
     qualification: 'M.Com.',
     expertise: 'SST',
     section: 'academic-leadership',
     image: '/images/faculty/trishika-shukla.webp',
   },
-  // 11. Diksha
+  // 11. Diksha Shukla
   {
-    slug: 'diksha',
-    name: 'Diksha',
-    role: 'Teacher – SST, Science, Faculty Head SST',
+    slug: 'diksha-shukla',
+    name: 'Diksha Shukla',
+    role: 'Teacher – SST, Science, Subject Head – SST',
     qualification: 'B.Sc.',
     expertise: 'SST, Science',
     section: 'academic-leadership',
