@@ -40,8 +40,18 @@ function getIstTimestamp() {
   }).format(new Date());
 }
 
+const ALLOWED_ORIGINS = new Set([
+  'https://www.jnvpublicschool.com',
+  'https://jnvpublicschool.com',
+  'https://jnv-website.vercel.app',
+]);
+
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', '*');
+  const origin = req.headers.origin;
+  if (origin && ALLOWED_ORIGINS.has(origin)) {
+    res.setHeader('Access-Control-Allow-Origin', origin);
+    res.setHeader('Vary', 'Origin');
+  }
   res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
