@@ -139,6 +139,15 @@ export default async function handler(req, res) {
     }>`;
 
     // 1. Send notification email to school
+    const safeFullName = escapeHtml(fullName);
+    const safeEmail = escapeHtml(email);
+    const safeMobile = escapeHtml(mobile);
+    const safeEnquiryType = escapeHtml(enquiryType);
+    const safeSubject = escapeHtml(subject);
+    const safeMessage = escapeHtml(message).replace(/\r?\n/g, '<br />');
+    const safeSubmittedAt = escapeHtml(submittedAtIst);
+    const currentYear = new Date().getFullYear();
+
     await transporter.sendMail({
       from: fromHeader,
       to: MAIL_TO_ADDRESS,
@@ -157,6 +166,68 @@ export default async function handler(req, res) {
         `Message:`,
         message,
       ].join('\n'),
+      html: `
+        <div style="margin:0;padding:24px 12px;background-color:#f8fafc;font-family:Arial,Helvetica,sans-serif;color:#0f172a;">
+          <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:620px;margin:0 auto;background-color:#ffffff;border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;">
+            <tr>
+              <td style="background-color:#102a43;padding:24px;text-align:center;border-bottom:4px solid #c59b27;">
+                <img src="https://www.jnvpublicschool.com/images/logo.jpeg" alt="J.N.V. Public School Logo" width="56" height="56" style="display:inline-block;border-radius:8px;background-color:#ffffff;margin-bottom:10px;" />
+                <p style="margin:0;font-size:13px;letter-spacing:1px;text-transform:uppercase;color:#c59b27;font-weight:bold;">J.N.V. Public School, Charthari</p>
+                <h1 style="margin:6px 0 12px;font-size:22px;line-height:1.25;color:#ffffff;">New Enquiry Received</h1>
+                <span style="display:inline-block;padding:5px 14px;border-radius:999px;background-color:#7a1c24;color:#ffffff;font-size:12px;font-weight:bold;letter-spacing:0.5px;">${safeEnquiryType}</span>
+              </td>
+            </tr>
+            <tr>
+              <td style="padding:24px;">
+                <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;font-size:14px;">
+                  <tr>
+                    <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;color:#64748b;width:36%;font-weight:bold;">Full Name</td>
+                    <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;color:#0f172a;">${safeFullName}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;color:#64748b;font-weight:bold;">Email Address</td>
+                    <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;color:#0f172a;"><a href="mailto:${safeEmail}" style="color:#102a43;text-decoration:none;">${safeEmail}</a></td>
+                  </tr>
+                  <tr>
+                    <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;color:#64748b;font-weight:bold;">Mobile Number</td>
+                    <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;color:#0f172a;"><a href="tel:${safeMobile}" style="color:#7a1c24;font-weight:bold;text-decoration:none;">${safeMobile}</a></td>
+                  </tr>
+                  <tr>
+                    <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;color:#64748b;font-weight:bold;">Enquiry Type</td>
+                    <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;color:#0f172a;">${safeEnquiryType}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;color:#64748b;font-weight:bold;">Subject</td>
+                    <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;color:#0f172a;">${safeSubject}</td>
+                  </tr>
+                  <tr>
+                    <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;color:#64748b;font-weight:bold;">Submitted (IST)</td>
+                    <td style="padding:10px 12px;border-bottom:1px solid #e2e8f0;color:#0f172a;">${safeSubmittedAt}</td>
+                  </tr>
+                </table>
+
+                <div style="margin-top:20px;padding:16px;background-color:#f8fafc;border-left:4px solid #c59b27;border-radius:6px;">
+                  <p style="margin:0 0 8px;font-size:12px;font-weight:bold;text-transform:uppercase;letter-spacing:0.8px;color:#102a43;">Enquiry Message</p>
+                  <p style="margin:0;font-size:14px;line-height:1.6;color:#334155;word-break:break-word;">${safeMessage}</p>
+                </div>
+
+                <div style="margin-top:24px;text-align:center;">
+                  <a href="mailto:${safeEmail}?subject=Re:%20${encodeURIComponent(subject)}" style="display:inline-block;padding:12px 24px;background-color:#102a43;color:#ffffff;font-size:14px;font-weight:bold;text-decoration:none;border-radius:6px;">Reply to Enquiry</a>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="background-color:#f8fafc;padding:18px 24px;border-top:1px solid #e2e8f0;text-align:center;font-size:12px;line-height:1.6;color:#64748b;">
+                <p style="margin:0;font-weight:bold;color:#102a43;">J.N.V. Public School</p>
+                <p style="margin:2px 0;">Charthari, Bansi, Siddharthnagar - 272152 • Phone: 9918600933, 9918600944</p>
+                <p style="margin:2px 0;"><a href="https://www.jnvpublicschool.com/" style="color:#7a1c24;text-decoration:none;">https://www.jnvpublicschool.com/</a></p>
+                <p style="margin:8px 0 2px;">Copyright © ${currentYear} J.N.V. Public School. All Rights Reserved.</p>
+                <p style="margin:0;font-size:11px;color:#94a3b8;">This is an automated notification generated by the official school website.</p>
+              </td>
+            </tr>
+          </table>
+        </div>
+      `,
     });
 
     // 2. Send branded HTML confirmation email to visitor (handled separately)
