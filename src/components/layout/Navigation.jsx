@@ -47,7 +47,7 @@ export function Navigation() {
                 type="button"
                 aria-expanded={isOpen}
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
-                className={`inline-flex items-center gap-1 px-3 py-2 text-[14px] font-medium rounded-[var(--radius-sm)] transition-colors cursor-pointer ${
+                className={`whitespace-nowrap inline-flex items-center gap-1 px-2 2xl:px-2.5 py-1.5 text-[13px] 2xl:text-[14px] font-medium rounded-[var(--radius-sm)] transition-colors cursor-pointer ${
                   isActive
                     ? 'text-[var(--color-secondary)] font-semibold bg-[var(--color-secondary-soft)]'
                     : 'text-[var(--color-text-primary)] hover:text-[var(--color-secondary)]'
@@ -64,7 +64,7 @@ export function Navigation() {
             ) : (
               <Link
                 to={item.href}
-                className={`inline-flex items-center px-3 py-2 text-[14px] font-medium rounded-[var(--radius-sm)] transition-colors ${
+                className={`whitespace-nowrap inline-flex items-center px-2 2xl:px-2.5 py-1.5 text-[13px] 2xl:text-[14px] font-medium rounded-[var(--radius-sm)] transition-colors ${
                   isActive
                     ? 'text-[var(--color-secondary)] font-semibold bg-[var(--color-secondary-soft)]'
                     : 'text-[var(--color-text-primary)] hover:text-[var(--color-secondary)]'

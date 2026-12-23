@@ -29,7 +29,7 @@ export function Header({ onOpenEnquiry }) {
         }`}
       >
         <div className="container-jnv h-[var(--nav-height)] flex items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0">
+          <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0 shrink-0">
             <img
               src="/images/logo.jpeg"
               alt={`${SCHOOL_INFO.brandName} Logo`}
@@ -37,10 +37,10 @@ export function Header({ onOpenEnquiry }) {
               className="rounded-[var(--radius-sm)] object-cover shrink-0 border border-[var(--color-border)] bg-white"
             />
             <div className="leading-tight min-w-0">
-              <span className="block text-sm sm:text-lg font-bold text-[var(--color-primary)] tracking-tight truncate">
+              <span className="block text-sm sm:text-base xl:text-lg font-bold text-[var(--color-primary)] tracking-tight whitespace-nowrap">
                 {SCHOOL_INFO.brandName}
               </span>
-              <span className="block text-[11px] sm:text-xs text-[var(--color-text-muted)] font-medium truncate">
+              <span className="block text-[11px] sm:text-xs text-[var(--color-text-muted)] font-medium whitespace-nowrap">
                 {SCHOOL_INFO.location} • Est. {SCHOOL_INFO.establishedYear}
               </span>
             </div>
@@ -48,19 +48,19 @@ export function Header({ onOpenEnquiry }) {
 
           <Navigation />
 
-          <div className="flex items-center gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <Button
               variant="outline"
               href="/contact-us"
               title="Student Portal"
-              className="hidden 2xl:inline-flex"
+              className="hidden 2xl:inline-flex !min-h-[40px] !px-3.5 !py-1.5 !text-xs xl:!text-sm whitespace-nowrap"
             >
               Student Portal
             </Button>
             <Button
               variant="primary"
               onClick={onOpenEnquiry}
-              className="hidden md:inline-flex"
+              className="hidden md:inline-flex !min-h-[40px] !px-4 !py-1.5 !text-xs xl:!text-sm whitespace-nowrap"
             >
               Admission Enquiry
             </Button>
