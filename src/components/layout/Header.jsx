@@ -60,7 +60,7 @@ export function Header({ onOpenEnquiry }) {
             <Button
               variant="primary"
               onClick={onOpenEnquiry}
-              className="hidden md:inline-flex !min-h-[40px] !px-4 !py-1.5 !text-xs xl:!text-sm whitespace-nowrap"
+              className="hidden xl:inline-flex !min-h-[40px] !px-4 !py-1.5 !text-xs xl:!text-sm whitespace-nowrap"
             >
               Admission Enquiry
             </Button>
