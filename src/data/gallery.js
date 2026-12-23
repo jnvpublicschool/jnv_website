@@ -264,4 +264,22 @@ export const GALLERY_ITEMS = [
     width: 1800,
     height: 1350,
   },
+  {
+    id: 'jnv-29',
+    src: `${BASE}/republic-day-flag-celebration.webp`,
+    alt: 'Faculty and students beneath the Indian National Flag at J.N.V. Public School',
+    category: 'Events & Celebrations',
+    orientation: 'portrait',
+    width: 1080,
+    height: 1350,
+  },
+  {
+    id: 'jnv-30',
+    src: `${BASE}/republic-day-award-ceremony.webp`,
+    alt: 'Republic Day award ceremony at J.N.V. Public School, Charthari',
+    category: 'Events & Celebrations',
+    orientation: 'landscape',
+    width: 1800,
+    height: 1350,
+  },
 ];
