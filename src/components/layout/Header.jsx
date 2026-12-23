@@ -48,7 +48,15 @@ export function Header({ onOpenEnquiry }) {
 
           <Navigation />
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
+            <Button
+              variant="outline"
+              href="/contact-us"
+              title="Student Portal"
+              className="hidden 2xl:inline-flex"
+            >
+              Student Portal
+            </Button>
             <Button
               variant="primary"
               onClick={onOpenEnquiry}

@@ -118,6 +118,14 @@ export function MobileMenu({ isOpen, onClose, onOpenEnquiry }) {
             <SocialMediaLinks variant="drawer" />
           </div>
           <Button
+            variant="outline"
+            href="/contact-us"
+            onClick={onClose}
+            className="w-full"
+          >
+            Student Portal
+          </Button>
+          <Button
             variant="primary"
             className="w-full"
             onClick={() => {

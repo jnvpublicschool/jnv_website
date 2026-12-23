@@ -77,18 +77,25 @@ export function Navigation() {
             {hasChildren && isOpen && (
               <div
                 role="menu"
-                className="absolute left-0 top-full pt-1.5 z-[var(--z-dropdown)] min-w-[220px]"
+                className="absolute left-0 top-full pt-2 z-[var(--z-dropdown)] w-[440px]"
               >
-                <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-md)] shadow-[var(--shadow-lg)] py-2">
+                <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-lg)] shadow-[var(--shadow-lg)] p-3 grid grid-cols-2 gap-1.5">
                   {item.children.map((sub) => (
                     <Link
                       key={sub.label}
                       to={sub.href}
                       role="menuitem"
                       onClick={() => setOpenIndex(null)}
-                      className="block px-4 py-2.5 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] hover:bg-[var(--color-bg-secondary)] transition-colors"
+                      className="block p-3 rounded-[var(--radius-sm)] hover:bg-[var(--color-bg-secondary)] transition-colors group"
                     >
-                      {sub.label}
+                      <span className="block text-sm font-semibold text-[var(--color-primary)] group-hover:text-[var(--color-secondary)]">
+                        {sub.label}
+                      </span>
+                      {sub.description && (
+                        <span className="mt-0.5 block text-xs text-[var(--color-text-muted)] leading-snug">
+                          {sub.description}
+                        </span>
+                      )}
                     </Link>
                   ))}
                 </div>
