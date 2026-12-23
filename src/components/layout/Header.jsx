@@ -49,21 +49,23 @@ export function Header({ onOpenEnquiry }) {
           <Navigation />
 
           <div className="flex items-center gap-2 shrink-0">
-            <Button
-              variant="outline"
-              href="/contact-us"
-              title="Student Portal"
-              className="hidden 2xl:inline-flex !min-h-[40px] !px-3.5 !py-1.5 !text-xs xl:!text-sm whitespace-nowrap"
-            >
-              Student Portal
-            </Button>
-            <Button
-              variant="primary"
-              onClick={onOpenEnquiry}
-              className="hidden xl:inline-flex !min-h-[40px] !px-4 !py-1.5 !text-xs xl:!text-sm whitespace-nowrap"
-            >
-              Admission Enquiry
-            </Button>
+            <div className="hidden xl:flex items-center gap-2">
+              <Button
+                variant="outline"
+                href="/contact-us"
+                title="Student Portal"
+                className="hidden 2xl:inline-flex !min-h-[40px] !px-3.5 !py-1.5 !text-xs xl:!text-sm whitespace-nowrap"
+              >
+                Student Portal
+              </Button>
+              <Button
+                variant="primary"
+                onClick={onOpenEnquiry}
+                className="!min-h-[40px] !px-4 !py-1.5 !text-xs xl:!text-sm whitespace-nowrap"
+              >
+                Admission Enquiry
+              </Button>
+            </div>
 
             <button
               type="button"
