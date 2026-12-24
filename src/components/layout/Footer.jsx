@@ -20,7 +20,8 @@ export function Footer() {
               <img
                 src="/images/logo-banner.png"
                 alt={`${SCHOOL_INFO.brandName}, ${SCHOOL_INFO.location}`}
-                className="h-12 w-auto object-contain"
+                style={{ height: '48px', width: 'auto' }}
+                className="object-contain"
               />
             </Link>
             <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed mb-4">

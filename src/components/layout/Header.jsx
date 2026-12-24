@@ -29,11 +29,12 @@ export function Header({ onOpenEnquiry }) {
         }`}
       >
         <div className="container-jnv h-[var(--nav-height)] flex items-center justify-between gap-4">
-          <Link to="/" className="flex items-center group min-w-0 shrink-0">
+          <Link to="/" className="flex items-center group shrink-0">
             <img
               src="/images/logo-banner.png"
               alt={`${SCHOOL_INFO.brandName}, ${SCHOOL_INFO.location}`}
-              className="h-9 sm:h-11 xl:h-12 w-auto object-contain"
+              style={{ height: '42px', width: 'auto' }}
+              className="object-contain"
             />
           </Link>
 
