@@ -33,7 +33,7 @@ export function Header({ onOpenEnquiry }) {
             <img
               src="/images/logo-banner.png"
               alt={`${SCHOOL_INFO.brandName}, ${SCHOOL_INFO.location}`}
-              style={{ height: '54px', width: 'auto' }}
+              style={{ height: '64px', width: 'auto' }}
               className="object-contain"
             />
           </Link>
