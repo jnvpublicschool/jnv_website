@@ -29,21 +29,12 @@ export function Header({ onOpenEnquiry }) {
         }`}
       >
         <div className="container-jnv h-[var(--nav-height)] flex items-center justify-between gap-4">
-          <Link to="/" className="flex items-center gap-2.5 sm:gap-3 group min-w-0 shrink-0">
+          <Link to="/" className="flex items-center group min-w-0 shrink-0">
             <img
-              src="/images/logo.jpeg"
-              alt={`${SCHOOL_INFO.brandName} Logo`}
-              style={{ width: 'var(--logo-size)', height: 'var(--logo-size)' }}
-              className="rounded-[var(--radius-sm)] object-cover shrink-0 border border-[var(--color-border)] bg-white"
+              src="/images/logo-banner.png"
+              alt={`${SCHOOL_INFO.brandName}, ${SCHOOL_INFO.location}`}
+              className="h-9 sm:h-11 xl:h-12 w-auto object-contain"
             />
-            <div className="leading-tight min-w-0">
-              <span className="block text-sm sm:text-base xl:text-lg font-bold text-[var(--color-primary)] tracking-tight whitespace-nowrap">
-                {SCHOOL_INFO.brandName}
-              </span>
-              <span className="block text-[11px] sm:text-xs text-[var(--color-text-muted)] font-medium whitespace-nowrap">
-                {SCHOOL_INFO.location} • Est. {SCHOOL_INFO.establishedYear}
-              </span>
-            </div>
           </Link>
 
           <Navigation />

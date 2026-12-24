@@ -16,18 +16,12 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-[var(--color-border)]">
           {/* Column 01 — School Identity */}
           <div>
-            <Link to="/" className="flex items-center gap-3 mb-4 group">
+            <Link to="/" className="inline-block mb-4 group">
               <img
-                src="/images/logo.jpeg"
-                alt={`${SCHOOL_INFO.brandName} Logo`}
-                className="w-11 h-11 rounded-[var(--radius-sm)] object-cover shrink-0 border border-[var(--color-border)] bg-white"
+                src="/images/logo-banner.png"
+                alt={`${SCHOOL_INFO.brandName}, ${SCHOOL_INFO.location}`}
+                className="h-12 w-auto object-contain"
               />
-              <div>
-                <p className="text-lg font-bold text-[var(--color-primary)] leading-tight group-hover:text-[var(--color-secondary)] transition-colors">
-                  {SCHOOL_INFO.brandName}
-                </p>
-                <p className="text-xs text-[var(--color-text-muted)]">{SCHOOL_INFO.location}</p>
-              </div>
             </Link>
             <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed mb-4">
               {SCHOOL_INFO.fullName}
