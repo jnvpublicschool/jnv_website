@@ -20,7 +20,7 @@ export function Footer() {
               <img
                 src="/images/logo-banner.png"
                 alt={`${SCHOOL_INFO.brandName}, ${SCHOOL_INFO.location}`}
-                style={{ height: '48px', width: 'auto' }}
+                style={{ height: '60px', width: 'auto' }}
                 className="object-contain"
               />
             </Link>
