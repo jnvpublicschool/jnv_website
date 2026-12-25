@@ -14,7 +14,7 @@ const ICON_MAP = {
 
 export function WelfareInitiatives() {
   return (
-    <section id="welfare-initiatives" className="section-jnv bg-[var(--color-bg-primary)]">
+    <section id="welfare-initiatives" className="section-jnv bg-[var(--color-bg-light-orange)]">
       <ResponsiveContainer>
         <SectionHeading
           label="THE JNV DIFFERENCE"
@@ -29,8 +29,8 @@ export function WelfareInitiatives() {
             const colSpanClass = isFeatured
               ? 'md:col-span-2 lg:col-span-3 bg-[var(--color-primary)] text-white border-transparent'
               : idx === 3
-              ? 'lg:col-span-3 bg-[var(--color-bg-secondary)] border-[var(--color-border)]'
-              : 'lg:col-span-2 bg-[var(--color-bg-secondary)] border-[var(--color-border)]';
+              ? 'lg:col-span-3 bg-white border-[var(--color-border)] shadow-[var(--shadow-sm)]'
+              : 'lg:col-span-2 bg-white border-[var(--color-border)] shadow-[var(--shadow-sm)]';
 
             return (
               <AdaptiveMotion

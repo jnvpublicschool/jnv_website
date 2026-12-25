@@ -17,7 +17,7 @@ export function FacultyPreview() {
   ).filter(Boolean);
 
   return (
-    <section id="faculty-preview" className="py-10 sm:py-14 lg:py-16 bg-[var(--color-bg-secondary)]">
+    <section id="faculty-preview" className="py-10 sm:py-14 lg:py-16 bg-[var(--color-bg-soft-orange)]">
       <ResponsiveContainer>
         <SectionHeading
           label="MEET OUR EDUCATORS"

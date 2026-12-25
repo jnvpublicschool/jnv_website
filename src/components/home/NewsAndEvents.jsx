@@ -6,7 +6,7 @@ import { NEWS_AND_EVENTS } from '../../data/events';
 
 export function NewsAndEvents() {
   return (
-    <section id="news-events" className="section-jnv bg-[var(--color-bg-secondary)]">
+    <section id="news-events" className="section-jnv bg-[var(--color-bg-light-blue)]">
       <ResponsiveContainer>
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <SectionHeading label="WHAT'S HAPPENING" title="The Latest from JNV." />

@@ -10,36 +10,40 @@
   /* Typography */
   --font-sans: 'Inter', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
 
-  /* Brand Colours (Provisional) */
-  --color-primary: #102a43;
-  --color-primary-hover: #0a1c2e;
-  --color-primary-active: #061320;
-  --color-primary-soft: #eef2f6;
+  /* Brand Colours (Official Logo Identity — Richer Institutional Navy) */
+  --color-primary: #051675;
+  --color-primary-hover: #031052;
+  --color-primary-active: #040f4a;
+  --color-primary-soft: #e7ecff;
 
-  --color-secondary: #7a1c24;
-  --color-secondary-hover: #5e141b;
-  --color-secondary-soft: #fdf2f3;
+  --color-secondary: #f7841e;
+  --color-secondary-hover: #dc6e0d;
+  --color-secondary-soft: #ffebd8;
 
-  --color-accent: #c59b27;
-  --color-accent-hover: #a8821b;
-  --color-accent-soft: #fbf7eb;
+  --color-accent: #f7841e;
+  --color-accent-hover: #dc6e0d;
+  --color-accent-soft: #fff5eb;
 
   /* Backgrounds & Surfaces */
   --color-bg-primary: #ffffff;
-  --color-bg-secondary: #f8fafc;
-  --color-bg-tertiary: #f1f5f9;
+  --color-bg-secondary: #f0f3ff;
+  --color-bg-tertiary: #e7ecff;
+  --color-bg-light-blue: #f0f3ff;
+  --color-bg-soft-blue: #e7ecff;
+  --color-bg-light-orange: #fff5eb;
+  --color-bg-soft-orange: #ffebd8;
   --color-surface: #ffffff;
   --color-surface-elevated: #ffffff;
 
   /* Text */
-  --color-text-primary: #0f172a;
-  --color-text-secondary: #334155;
-  --color-text-muted: #64748b;
+  --color-text-primary: #101828;
+  --color-text-secondary: #475467;
+  --color-text-muted: #667085;
   --color-text-inverse: #ffffff;
 
   /* Borders */
-  --color-border: #e2e8f0;
-  --color-border-strong: #cbd5e1;
+  --color-border: #d9e1f2;
+  --color-border-strong: #c2cde8;
 
   /* Semantic States */
   --color-success: #15803d;

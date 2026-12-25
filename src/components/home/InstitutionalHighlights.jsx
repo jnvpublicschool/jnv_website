@@ -16,7 +16,7 @@ export function InstitutionalHighlights() {
     <section
       id="highlights"
       aria-label="Institutional Highlights"
-      className="py-14 sm:py-16 bg-[var(--color-primary)] text-white"
+      className="py-14 sm:py-16 bg-gradient-to-r from-[#051675] to-[#031052] text-white"
     >
       <ResponsiveContainer>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6">

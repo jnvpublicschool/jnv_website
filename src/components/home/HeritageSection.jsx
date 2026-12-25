@@ -32,7 +32,7 @@ const TIMELINE = [
 
 export function HeritageSection() {
   return (
-    <section id="heritage" className="section-jnv bg-[var(--color-bg-secondary)]">
+    <section id="heritage" className="section-jnv bg-[var(--color-bg-soft-blue)]">
       <ResponsiveContainer>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           <AdaptiveMotion className="lg:col-span-5">

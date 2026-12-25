@@ -117,7 +117,7 @@ export function HeroSection({ onOpenEnquiry }) {
             className="absolute inset-0 w-full h-full object-cover object-center"
           />
         </AnimatePresence>
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0a1c2e]/90 via-[#102a43]/70 to-[#102a43]/35" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#031052]/92 via-[#051675]/75 to-[#051675]/35" />
       </div>
 
       <ResponsiveContainer className="relative z-10 pt-14 pb-24 sm:py-20 lg:py-24">

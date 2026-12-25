@@ -27,7 +27,7 @@ export function InnerPageHero({
           style={{ width: '100%', height: '100%' }}
           className="w-full h-full object-cover object-center"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0a1c2e]/92 via-[#102a43]/80 to-[#102a43]/55" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#031052]/92 via-[#051675]/80 to-[#051675]/55" />
       </div>
 
       <ResponsiveContainer className="relative z-10 py-12 sm:py-16 lg:py-20">

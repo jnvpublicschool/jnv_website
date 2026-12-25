@@ -111,7 +111,7 @@ export function AdmissionEnquiry({ isModalOpen, onOpenModal, onCloseModal }) {
     <>
       <section
         id="admissions"
-        className="section-jnv bg-gradient-to-br from-[var(--color-secondary)] to-[#5e141b] text-white"
+        className="section-jnv bg-gradient-to-br from-[#051675] to-[#031052] text-white"
       >
         <ResponsiveContainer className="text-center">
           <SectionHeading

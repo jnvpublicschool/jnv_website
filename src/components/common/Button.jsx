@@ -6,7 +6,7 @@ const VARIANTS = {
   secondary:
     'bg-[var(--color-secondary)] text-[var(--color-text-inverse)] hover:bg-[var(--color-secondary-hover)] shadow-[var(--shadow-sm)]',
   accent:
-    'bg-[var(--color-accent)] text-[#0f172a] hover:bg-[var(--color-accent-hover)] font-semibold shadow-[var(--shadow-sm)]',
+    'bg-[var(--color-accent)] text-[#031052] hover:bg-[var(--color-accent-hover)] hover:text-white font-semibold shadow-[var(--shadow-sm)]',
   outline:
     'border border-[var(--color-primary)] text-[var(--color-primary)] bg-transparent hover:bg-[var(--color-primary-soft)]',
   'outline-inverse':

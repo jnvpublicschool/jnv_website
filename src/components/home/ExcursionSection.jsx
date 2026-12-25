@@ -5,7 +5,7 @@ import { AdaptiveMotion } from '../common/AdaptiveMotion';
 
 export function ExcursionSection() {
   return (
-    <section id="excursions" className="section-jnv bg-[var(--color-primary)] text-white">
+    <section id="excursions" className="section-jnv bg-gradient-to-br from-[#051675] to-[#031052] text-white">
       <ResponsiveContainer>
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <AdaptiveMotion className="lg:col-span-6">

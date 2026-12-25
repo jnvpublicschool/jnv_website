@@ -5,7 +5,7 @@ import { Button } from '../common/Button';
 
 export function AboutAdmissionCTA({ onOpenEnquiry }) {
   return (
-    <section className="section-jnv bg-gradient-to-br from-[var(--color-secondary)] to-[#5e141b] text-white">
+    <section className="section-jnv bg-gradient-to-br from-[#051675] to-[#031052] text-white">
       <ResponsiveContainer className="text-center">
         <SectionHeading
           align="center"
