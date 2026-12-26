@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { MapPin, Phone, Mail } from 'lucide-react';
+import { MapPin, Phone, Mail, Star, MessageCircle, ExternalLink } from 'lucide-react';
 import { SCHOOL_INFO } from '../../data/schoolInfo';
 import { FOOTER_QUICK_LINKS, FOOTER_PARENT_RESOURCES } from '../../data/navigation';
 import { SocialMediaLinks } from '../common/SocialMediaLinks';
@@ -24,14 +24,21 @@ export function Footer() {
                 className="object-contain"
               />
             </Link>
-            <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed mb-4">
-              {SCHOOL_INFO.fullName}
+            <p className="text-[14px] text-[var(--color-text-secondary)] leading-[1.6] text-left mb-4">
+              J.N.V. Public School, Charthari, is dedicated to nurturing young minds through
+              quality education, strong moral values and holistic development. We strive to create
+              a supportive learning environment where every child can learn, grow and succeed.
             </p>
-            <ul className="space-y-1.5 text-xs text-[var(--color-text-muted)]">
-              <li>Established: {SCHOOL_INFO.establishedDisplay}</li>
-              <li>Recognition Year: {SCHOOL_INFO.recognitionYear}</li>
-              <li>UDISE+ Code: {SCHOOL_INFO.udiseCode}</li>
-            </ul>
+            <div className="border-t border-[var(--color-border)] pt-3.5">
+              <p className="text-sm text-[var(--color-text-secondary)] leading-relaxed mb-2.5">
+                {SCHOOL_INFO.fullName}
+              </p>
+              <ul className="space-y-1.5 text-xs text-[var(--color-text-muted)]">
+                <li>Established: {SCHOOL_INFO.establishedDisplay}</li>
+                <li>Recognition Year: {SCHOOL_INFO.recognitionYear}</li>
+                <li>UDISE+ Code: {SCHOOL_INFO.udiseCode}</li>
+              </ul>
+            </div>
           </div>
 
           {/* Column 02 — Quick Links */}
@@ -122,7 +129,47 @@ export function Footer() {
               <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-primary)] mb-3">
                 Follow Us
               </p>
-              <SocialMediaLinks variant="drawer" />
+              <div className="flex flex-wrap items-center gap-2.5">
+                <SocialMediaLinks variant="drawer" />
+                <a
+                  href={`https://wa.me/91${SCHOOL_INFO.contact.phone}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Chat on WhatsApp"
+                  title="WhatsApp"
+                  className="inline-flex items-center gap-1.5 h-10 px-3 rounded-[var(--radius-sm)] bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-semibold transition-colors"
+                >
+                  <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                  <span>WhatsApp</span>
+                </a>
+              </div>
+            </div>
+
+            <div className="mt-5 pt-4 border-t border-[var(--color-border)] flex items-center gap-3">
+              <img
+                src="/images/google-review-qr.png"
+                alt="Scan to review J.N.V. Public School on Google"
+                className="w-16 h-16 rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-white p-1 shrink-0"
+              />
+              <div>
+                <div className="flex items-center gap-0.5 text-[#F7841E]" aria-label="Google Reviews">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+                  ))}
+                </div>
+                <p className="mt-1 text-xs font-semibold text-[var(--color-primary)]">
+                  Google Reviews
+                </p>
+                <a
+                  href="https://g.page/r/CaB-CDep0Pn2ECE/review"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-0.5 inline-flex items-center gap-1 text-xs font-medium text-[var(--color-secondary)] hover:text-[var(--color-primary)] transition-colors"
+                >
+                  <span>Write a Review</span>
+                  <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </div>
         </div>

@@ -106,11 +106,19 @@ export function analyzeDevice() {
     isHybridDevice: interaction.isHybridDevice,
   });
 
-  const isMobile = deviceType === 'mobile' || breakpoint === 'xs' || breakpoint === 'sm';
-  const isTablet = deviceType === 'tablet' || breakpoint === 'md' || (breakpoint === 'lg' && interaction.isTouchDevice);
-  const isLaptop = deviceType === 'laptop' || deviceType === 'touch-laptop';
+  const isMobile = deviceType === 'mobile' || breakpoint === 'xs' || breakpoint === 'sm' || breakpoint === 'md';
+  const isTablet = deviceType === 'tablet' || breakpoint === 'tablet';
+  const isLaptop = deviceType === 'laptop' || deviceType === 'touch-laptop' || breakpoint === 'laptop';
   const isDesktop =
-    deviceType === 'desktop' || deviceType === 'large-desktop' || deviceType === 'ultra-wide';
+    deviceType === 'desktop' ||
+    deviceType === 'large-desktop' ||
+    deviceType === 'ultra-wide' ||
+    breakpoint === 'desktop' ||
+    breakpoint === 'large-desktop' ||
+    breakpoint === 'ultra-wide';
+  const isKeyboardOpen = Boolean(vv && viewportHeight - visualViewportHeight > 140);
+  const isShortViewport = visualViewportHeight < 560;
+  const zoomScale = vv && typeof vv.scale === 'number' ? Number(vv.scale.toFixed(2)) : 1;
 
   return {
     deviceType,
@@ -132,6 +140,9 @@ export function analyzeDevice() {
     isTablet,
     isLaptop,
     isDesktop,
+    isKeyboardOpen,
+    isShortViewport,
+    zoomScale,
     isHighDensityDisplay: devicePixelRatio > 1.5,
     ...interaction,
     ...perfNet,

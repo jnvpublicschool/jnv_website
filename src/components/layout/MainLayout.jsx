@@ -1,6 +1,8 @@
 import { TopUtilityBar } from './TopUtilityBar';
 import { Header } from './Header';
 import { Footer } from './Footer';
+import { AdmissionDrawer } from '../common/AdmissionDrawer';
+import { AdmissionsWelcomePopup } from '../common/AdmissionsWelcomePopup';
 import { DeviceInspector } from '../../dev/DeviceInspector';
 
 export function MainLayout({ children, onOpenEnquiry }) {
@@ -15,6 +17,8 @@ export function MainLayout({ children, onOpenEnquiry }) {
         {children}
       </main>
       <Footer />
+      <AdmissionDrawer />
+      <AdmissionsWelcomePopup />
       {import.meta.env.DEV && <DeviceInspector />}
     </div>
   );

@@ -82,6 +82,144 @@ export default async function handler(req, res) {
     return res.status(400).json({ ok: false, error: 'Invalid submission.' });
   }
 
+  const isAdmissionCallback =
+    body.enquirySource === 'Website Admission Callback Form' ||
+    Boolean(body.studentName && body.guardianName);
+
+  const {
+    SMTP_HOST,
+    SMTP_PORT,
+    SMTP_SECURE,
+    SMTP_USER,
+    SMTP_PASS,
+    MAIL_FROM_NAME,
+    MAIL_FROM_ADDRESS,
+    MAIL_TO_ADDRESS,
+  } = process.env;
+
+  const submittedAtIst = getIstTimestamp();
+
+  if (isAdmissionCallback) {
+    const studentName = sanitize(body.studentName);
+    const guardianName = sanitize(body.guardianName);
+    const mobile = sanitize(body.mobile);
+    const enquirySource = 'Website Admission Callback Form';
+
+    if (!studentName || !guardianName || !mobile) {
+      return res.status(400).json({
+        ok: false,
+        error: 'Student name, guardian name, and contact number are required.',
+      });
+    }
+
+    if (!/^[6-9]\d{9}$/.test(mobile)) {
+      return res.status(400).json({
+        ok: false,
+        error: 'Please provide a valid 10-digit Indian mobile number.',
+      });
+    }
+
+    if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS || !MAIL_TO_ADDRESS) {
+      return res.status(503).json({
+        ok: false,
+        error:
+          'Email service is not configured yet. Please call the school office directly.',
+      });
+    }
+
+    try {
+      const nodemailer = await import('nodemailer');
+      const transporter = nodemailer.default.createTransport({
+        host: SMTP_HOST,
+        port: Number(SMTP_PORT || 587),
+        secure: String(SMTP_SECURE || 'false') === 'true',
+        auth: { user: SMTP_USER, pass: SMTP_PASS },
+      });
+
+      const fromHeader = `"${MAIL_FROM_NAME || 'J.N.V. Public School'}" <${
+        MAIL_FROM_ADDRESS || SMTP_USER
+      }>`;
+
+      const safeStudent = escapeHtml(studentName);
+      const safeGuardian = escapeHtml(guardianName);
+      const safeMobile = escapeHtml(mobile);
+      const safeSubmittedAt = escapeHtml(submittedAtIst);
+      const currentYear = new Date().getFullYear();
+
+      await transporter.sendMail({
+        from: fromHeader,
+        to: MAIL_TO_ADDRESS || 'jnvpublicschoolcharthari@gmail.com',
+        subject: `New Admission Enquiry – ${studentName} | J.N.V. Public School`,
+        text: [
+          `New Admission Callback Request — J.N.V. Public School, Charthari`,
+          `--------------------------------------------------`,
+          `Student Full Name: ${studentName}`,
+          `Guardian Full Name: ${guardianName}`,
+          `Contact Number: +91 ${mobile}`,
+          `Submission Date & Time (IST): ${submittedAtIst}`,
+          `Enquiry Source: ${enquirySource}`,
+        ].join('\n'),
+        html: `
+          <div style="margin:0;padding:24px 12px;background-color:#f4f6fb;font-family:Arial,Helvetica,sans-serif;color:#101828;">
+            <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:600px;margin:0 auto;background-color:#ffffff;border:1px solid #d9e1f2;border-radius:12px;overflow:hidden;">
+              <tr>
+                <td style="background-color:#061C93;padding:26px 24px;text-align:center;border-bottom:5px solid #F7841E;">
+                  <img src="https://www.jnvpublicschool.com/images/favicon.jpg" alt="J.N.V. Public School Logo" width="60" height="60" style="display:inline-block;border-radius:10px;background-color:#ffffff;padding:2px;margin-bottom:10px;" />
+                  <p style="margin:0;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#F7841E;font-weight:bold;">J.N.V. Public School, Charthari</p>
+                  <h1 style="margin:8px 0 0;font-size:22px;line-height:1.25;color:#ffffff;">New Admission Callback Request</h1>
+                </td>
+              </tr>
+              <tr>
+                <td style="padding:24px;">
+                  <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse;font-size:14px;">
+                    <tr>
+                      <td style="padding:11px 12px;border-bottom:1px solid #e6ebf5;color:#475467;width:42%;font-weight:bold;">Student Full Name</td>
+                      <td style="padding:11px 12px;border-bottom:1px solid #e6ebf5;color:#101828;font-weight:bold;">${safeStudent}</td>
+                    </tr>
+                    <tr>
+                      <td style="padding:11px 12px;border-bottom:1px solid #e6ebf5;color:#475467;font-weight:bold;">Guardian Full Name</td>
+                      <td style="padding:11px 12px;border-bottom:1px solid #e6ebf5;color:#101828;">${safeGuardian}</td>
+                    </tr>
+                    <tr>
+                      <td style="padding:11px 12px;border-bottom:1px solid #e6ebf5;color:#475467;font-weight:bold;">Contact Number</td>
+                      <td style="padding:11px 12px;border-bottom:1px solid #e6ebf5;color:#061C93;font-weight:bold;"><a href="tel:+91${safeMobile}" style="color:#061C93;text-decoration:none;">+91 ${safeMobile}</a></td>
+                    </tr>
+                    <tr>
+                      <td style="padding:11px 12px;border-bottom:1px solid #e6ebf5;color:#475467;font-weight:bold;">Submitted (IST)</td>
+                      <td style="padding:11px 12px;border-bottom:1px solid #e6ebf5;color:#101828;">${safeSubmittedAt}</td>
+                    </tr>
+                    <tr>
+                      <td style="padding:11px 12px;color:#475467;font-weight:bold;">Enquiry Source</td>
+                      <td style="padding:11px 12px;color:#101828;"><span style="display:inline-block;padding:4px 10px;border-radius:999px;background-color:#fff3e6;color:#c25a05;font-size:12px;font-weight:bold;">${enquirySource}</span></td>
+                    </tr>
+                  </table>
+
+                  <div style="margin-top:26px;text-align:center;">
+                    <a href="tel:+91${safeMobile}" style="display:inline-block;padding:13px 28px;background-color:#F7841E;color:#031052;font-size:14px;font-weight:bold;text-decoration:none;border-radius:8px;">Call +91 ${safeMobile}</a>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td style="background-color:#f4f6fb;padding:16px 24px;border-top:1px solid #e6ebf5;text-align:center;font-size:12px;line-height:1.6;color:#475467;">
+                  <p style="margin:0;font-weight:bold;color:#061C93;">J.N.V. Public School</p>
+                  <p style="margin:2px 0;">Charthari, Bansi, Siddharthnagar - 272152 • Phone: 9918600933, 9918600944</p>
+                  <p style="margin:6px 0 0;font-size:11px;color:#667085;">Copyright © ${currentYear} J.N.V. Public School. Automated website notification.</p>
+                </td>
+              </tr>
+            </table>
+          </div>
+        `,
+      });
+
+      return res.status(200).json({ ok: true });
+    } catch {
+      return res.status(500).json({
+        ok: false,
+        error: 'Unable to submit callback request right now. Please try again later.',
+      });
+    }
+  }
+
   const fullName = sanitize(body.fullName);
   const email = sanitize(body.email);
   const mobile = sanitize(body.mobile);
@@ -104,17 +242,6 @@ export default async function handler(req, res) {
     });
   }
 
-  const {
-    SMTP_HOST,
-    SMTP_PORT,
-    SMTP_SECURE,
-    SMTP_USER,
-    SMTP_PASS,
-    MAIL_FROM_NAME,
-    MAIL_FROM_ADDRESS,
-    MAIL_TO_ADDRESS,
-  } = process.env;
-
   if (!SMTP_HOST || !SMTP_USER || !SMTP_PASS || !MAIL_TO_ADDRESS) {
     return res.status(503).json({
       ok: false,
@@ -122,8 +249,6 @@ export default async function handler(req, res) {
         'Email service is not configured yet. Please contact the school office directly by phone or email.',
     });
   }
-
-  const submittedAtIst = getIstTimestamp();
 
   try {
     const nodemailer = await import('nodemailer');

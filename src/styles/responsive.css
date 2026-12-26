@@ -1,3 +1,10 @@
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+}
+
 .container-jnv {
   width: 100%;
   max-width: var(--container-max-width);
@@ -15,8 +22,20 @@
   gap: var(--grid-gap);
 }
 
-.touch-target {
-  min-width: var(--touch-target);
-  min-height: var(--touch-target);
+.cq-container {
+  container-type: inline-size;
 }
 
+.touch-target {
+  min-width: max(44px, var(--touch-target));
+  min-height: max(44px, var(--touch-target));
+}
+
+/* Prevent iOS auto-zoom on mobile inputs while keeping fluid sizing */
+@media (max-width: 767px) {
+  input:not([type='checkbox']):not([type='radio']),
+  select,
+  textarea {
+    font-size: max(16px, 1rem);
+  }
+}
